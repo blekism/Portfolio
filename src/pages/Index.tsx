@@ -489,7 +489,7 @@ function Footer() {
         <div>
           © {new Date().getFullYear()} Blake Laviano. All rights reserved.
         </div>
-        <div className="font-mono text-xs">Built with React · React Router</div>
+        <div className="font-mono text-xs">Built with Love · ECO LENTO</div>
       </div>
     </footer>
   );

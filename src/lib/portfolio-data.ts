@@ -103,13 +103,7 @@ export const projects: Project[] = [
       "Students in Philippines needing to always print out copies of their paper for progress checking in their school",
     solution:
       "A system where Professors and Students can analyze and correct the softcopy of their Research Papers before being printed, reducing unnecessary waste of paper just for a one time checking",
-    techStack: [
-      "Next.js",
-      "TailwindCSS",
-      "Supabase",
-      "OpenRouter",
-      "Typescript",
-    ],
+    techStack: ["Next.js", "TailwindCSS", "Supabase", "Gemini", "Typescript"],
     role: "Full-stack engineer - Planned the architecture of the system and developed the frontend following NextJs best practices",
     challenges: [
       "Relatively simple system, main challenge was learning how to use NextJs and TailwindCSS on a new project",
@@ -120,8 +114,8 @@ export const projects: Project[] = [
       { src: shot7, alt: "Pulse mobile" },
       { src: shot8, alt: "Pulse mobile" },
     ],
-    liveDemoEmbed: "https://example.com",
-    liveUrl: "https://example.com",
+    liveDemoEmbed: "https://arpeps.vercel.app",
+    liveUrl: "https://arpeps.vercel.app",
     repoUrl: "https://github.com/blekism/Arpeps",
     reviews: [],
   },
