@@ -500,7 +500,7 @@ export default function Index() {
   useEffect(() => {
     const logVisit = async () => {
       await fetch(
-        "https://fbakfyzpwfpgemczounp.supabase.co/functions/v1/log-visit",
+        "https://fbakfyzpwfpgemczounp.supabase.co/functions/v1/rapid-function",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -513,7 +513,6 @@ export default function Index() {
         },
       );
     };
-
     logVisit();
   }, []);
 
