@@ -26,6 +26,7 @@ import { Reveal } from "../services/reveal";
 import { CountStat } from "../services/countstat";
 import { GitHubCalendar } from "react-github-calendar";
 import resume from "../assets/Laviano-Resume-SE.pdf";
+import { useEffect } from "react";
 
 const serviceIcons = { Globe, Smartphone } as const;
 
@@ -496,6 +497,24 @@ function Footer() {
 }
 
 export default function Index() {
+  useEffect(() => {
+    const logVisit = async () => {
+      await fetch(
+        "https://fbakfyzpwfpgemczounp.supabase.co/functions/v1/log-visit",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            screensize: `${window.screen.width}x${window.screen.height}`,
+          }),
+        },
+      );
+    };
+
+    logVisit();
+  }, []);
+
   return (
     <main className="min-h-screen">
       <Nav />
