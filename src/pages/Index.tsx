@@ -507,6 +507,8 @@ export default function Index() {
           body: JSON.stringify({
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
             screensize: `${window.screen.width}x${window.screen.height}`,
+            referrer: document.referrer || null,
+            page_url: window.location.href,
           }),
         },
       );
