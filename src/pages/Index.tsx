@@ -153,22 +153,6 @@ function Hero() {
 }
 
 function ProfileFrame() {
-  const asciiPortrait = `        .-"""-.
-      .'  _ _  '.
-     /  ( o o )  \\
-     |  .--.  .  |
-     | /  ..\\  \\ |
-     | \\  __/  / |
-     |  '.__.'  |
-      '.  __  .'
-        '-..-'
-       /|  |\\
-      /_|__|_\\
-         / \\
-        /   \\
-      _/     \\
-`;
-
   return (
     <div className="relative w-full max-w-[540px]">
       <div className="absolute -inset-6 rounded-full bg-[var(--gradient-radial-primary)] blur-3xl animate-pulse-glow" />
@@ -183,14 +167,24 @@ function ProfileFrame() {
             </span>
           </div>
           <div className="terminal-body">
-            <div className="text-primary-soft">$ whoami</div>
-            <div className="mt-2 text-sm font-medium text-foreground">
-              Cristian Blake Laviano
+            <div className="text-primary-soft">
+              <span className="typing-line delayed-1">$ whoami</span>
             </div>
-            <div className="mt-3 text-primary-soft">$ role</div>
-            <div className="mt-2 text-sm text-foreground">Full Stack · Remote</div>
-            <div className="mt-3 text-primary-soft">$ status</div>
-            <div className="mt-2 text-sm text-foreground">Available for selected projects</div>
+            <div className="mt-2 text-sm font-medium text-foreground">
+              <span className="typing-line delayed-2">Cristian Blake Laviano</span>
+            </div>
+            <div className="mt-3 text-primary-soft">
+              <span className="typing-line delayed-3">$ role</span>
+            </div>
+            <div className="mt-2 text-sm text-foreground">
+              <span className="typing-line delayed-4">Full Stack · Remote</span>
+            </div>
+            <div className="mt-3 text-primary-soft">
+              <span className="typing-line delayed-5">$ status</span>
+            </div>
+            <div className="mt-2 text-sm text-foreground">
+              <span className="typing-line delayed-6">Available for selected projects</span>
+            </div>
             <div className="mt-4 border-t border-border/70 pt-3 text-[11px] leading-relaxed text-muted-foreground">
               I'm Blake — a full-stack developer with the intent to deliver quality
               apps. I care about fast load times, calm interfaces, and code that
@@ -208,10 +202,12 @@ function ProfileFrame() {
               portrait
             </span>
           </div>
-          <div className="terminal-body flex items-center justify-center py-6">
-            <pre className="ascii-art text-center text-[0.48rem] sm:text-[0.56rem]">
-              {asciiPortrait}
-            </pre>
+          <div className="terminal-body p-0">
+            <img
+              src={profileImg}
+              alt="Portrait of Blake"
+              className="block h-[260px] w-full object-cover sm:h-[310px]"
+            />
           </div>
         </div>
       </div>

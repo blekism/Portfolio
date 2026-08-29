@@ -191,13 +191,59 @@ html {
     font-size: 0.72rem;
   }
 
-  .ascii-art {
-    font-family: var(--font-mono);
-    color: var(--primary-soft);
-    line-height: 1.1;
-    letter-spacing: 0.02em;
-    white-space: pre;
-    text-shadow: 0 0 10px rgba(93, 123, 212, 0.12);
+  .typing-line {
+    display: inline-block;
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid rgba(98, 127, 198, 0.8);
+    animation:
+      typing 1.4s steps(22, end) forwards,
+      blink 0.85s step-end infinite;
+  }
+
+  .typing-line.delayed-1 {
+    animation-delay: 0.2s, 0.2s;
+  }
+
+  .typing-line.delayed-2 {
+    animation-delay: 0.8s, 0.8s;
+  }
+
+  .typing-line.delayed-3 {
+    animation-delay: 1.4s, 1.4s;
+  }
+
+  .typing-line.delayed-4 {
+    animation-delay: 2s, 2s;
+  }
+
+  .typing-line.delayed-5 {
+    animation-delay: 2.7s, 2.7s;
+  }
+
+  .typing-line.delayed-6 {
+    animation-delay: 3.4s, 3.4s;
+  }
+
+  @keyframes typing {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    50% {
+      border-color: transparent;
+    }
+    50.01%,
+    100% {
+      border-color: rgba(98, 127, 198, 0.8);
+    }
   }
 
   .reveal {
