@@ -11,7 +11,6 @@ import {
   GraduationCap,
   Briefcase,
 } from "lucide-react";
-import profileImg from "../assets/profile.jpg";
 import {
   projects,
   skills,
@@ -32,42 +31,36 @@ const serviceIcons = { Globe, Smartphone } as const;
 
 function Nav() {
   return (
-    <header className="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/60 border-b border-border/50">
-      <div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
+    <header className="fixed top-0 inset-x-0 z-50 border-b border-border/80 bg-background/70 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link
           to="/"
-          className="font-display font-semibold text-lg tracking-tight"
+          className="font-display text-lg font-semibold tracking-tight text-foreground"
         >
           Blek<span className="text-gradient-primary">.</span>dev
         </Link>
-        <nav className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
-          <a href="#about" className="hover:text-foreground transition-colors">
+        <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+          <a href="#about" className="transition-colors hover:text-foreground">
             About
           </a>
-          <a href="#work" className="hover:text-foreground transition-colors">
+          <a href="#work" className="transition-colors hover:text-foreground">
             Work
           </a>
-          <a href="#skills" className="hover:text-foreground transition-colors">
+          <a href="#skills" className="transition-colors hover:text-foreground">
             Skills
           </a>
-          <a
-            href="#experience"
-            className="hover:text-foreground transition-colors"
-          >
+          <a href="#experience" className="transition-colors hover:text-foreground">
             Experience
           </a>
-          <a
-            href="#contact"
-            className="hover:text-foreground transition-colors"
-          >
+          <a href="#contact" className="transition-colors hover:text-foreground">
             Contact
           </a>
         </nav>
         <a
           href={`mailto:${contact.email}`}
-          className="hidden md:inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
+          className="neo-button hidden items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-foreground md:inline-flex"
         >
-          <Mail className="size-4" /> Get in touch
+          <Mail className="size-4 text-primary-soft" /> Get in touch
         </a>
       </div>
     </header>
@@ -77,7 +70,7 @@ function Nav() {
 function SectionLabel({ children }: { children: string }) {
   return (
     <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.25em] text-primary-soft">
-      <span className="h-px w-8 bg-primary/60" />
+      <span className="h-px w-8 bg-primary/70" />
       {children}
     </div>
   );
@@ -85,31 +78,30 @@ function SectionLabel({ children }: { children: string }) {
 
 function Hero() {
   return (
-    <section id="about" className="relative pt-32 pb-20 overflow-hidden">
-      <div className="absolute inset-0 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,black,transparent)]" />
-      <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center relative">
+    <section id="about" className="relative overflow-hidden pb-18 pt-32">
+      <div className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_30%,black,transparent)]" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-6 md:grid-cols-2 lg:gap-14">
         <Reveal>
           <SectionLabel>About me</SectionLabel>
-          <h1 className="mt-5 font-display text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.05]">
-            Building With <span className="text-gradient-primary">Purpose</span>
-            .
+          <h1 className="mt-5 font-display text-5xl font-semibold leading-[1.05] md:text-6xl lg:text-7xl">
+            Building With <span className="text-gradient-primary">Purpose</span>.
           </h1>
-          <p className="mt-6 text-lg text-muted-foreground max-w-xl leading-relaxed">
-            I'm Blake — a full-stack developer with the intent to deliver
-            quality apps. I care about fast load times, calm interfaces, and
-            code that other engineers want to read on a Monday morning.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            I'm Blake — a full-stack developer with the intent to deliver quality
+            apps. I care about fast load times, calm interfaces, and code that
+            other engineers want to read on a Monday morning.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={resume}
               download="Laviano-Resume-SE.pdf"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
+              className="neo-button inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground"
             >
               <Download className="size-4" /> Download CV
             </a>
             <a
               href="#work"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-medium hover:border-primary/50 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50"
             >
               View selected work <ArrowUpRight className="size-4" />
             </a>
@@ -121,75 +113,105 @@ function Hero() {
         </Reveal>
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 relative mt-16">
+      <div className="relative mx-auto mt-16 max-w-6xl px-6">
         <Reveal className="mb-18">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 border-t border-border/60 pt-10">
+          <div className="grid grid-cols-2 gap-6 border-t border-border/70 pt-10 sm:grid-cols-4">
             {stats.map((s) => (
               <CountStat key={s.label} value={s.value} label={s.label} />
             ))}
           </div>
         </Reveal>
 
-        <GitHubCalendar
-          username="blekism"
-          colorScheme="dark"
-          blockSize={15}
-          blockMargin={4}
-          theme={{
-            light: [
-              "oklch(0.95 0.02 25)",
-              "oklch(0.86 0.07 25)",
-              "oklch(0.78 0.12 25)",
-              "oklch(0.70 0.18 25)",
-              "oklch(0.63 0.24 25)",
-            ],
-            dark: [
-              "oklch(0.22 0.03 25)",
-              "oklch(0.34 0.09 25)",
-              "oklch(0.46 0.15 25)",
-              "oklch(0.56 0.20 25)",
-              "oklch(0.63 0.24 25)",
-            ],
-          }}
-          fontSize={14}
-        />
+        <div className="mt-10 rounded-[1.5rem] border border-border/80 bg-surface/80 p-5 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.22)]">
+          <GitHubCalendar
+            username="blekism"
+            colorScheme="light"
+            blockSize={14}
+            blockMargin={4}
+            fontSize={13}
+            theme={{
+              light: [
+                "oklch(0.95 0.01 220)",
+                "oklch(0.90 0.03 220)",
+                "oklch(0.82 0.06 220)",
+                "oklch(0.73 0.09 220)",
+                "oklch(0.64 0.12 196)",
+              ],
+              dark: [
+                "oklch(0.96 0.01 220)",
+                "oklch(0.90 0.03 220)",
+                "oklch(0.82 0.06 220)",
+                "oklch(0.73 0.09 220)",
+                "oklch(0.64 0.12 196)",
+              ],
+            }}
+          />
+        </div>
       </div>
     </section>
   );
 }
 
 function ProfileFrame() {
-  return (
-    <div className="relative">
-      <div className="absolute -inset-10 rounded-full bg-[var(--gradient-radial-primary)] blur-2xl animate-pulse-glow" />
-      <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-primary/60 via-primary/10 to-transparent blur-xl opacity-80" />
+  const asciiPortrait = `        .-"""-.
+      .'  _ _  '.
+     /  ( o o )  \\
+     |  .--.  .  |
+     | /  ..\\  \\ |
+     | \\  __/  / |
+     |  '.__.'  |
+      '.  __  .'
+        '-..-'
+       /|  |\\
+      /_|__|_\\
+         / \\
+        /   \\
+      _/     \\
+`;
 
-      <div className="relative animate-float-slow">
-        <div className="relative rounded-[2rem] p-[1.5px] bg-gradient-to-br from-primary/70 via-primary/20 to-transparent">
-          <div className="relative rounded-[calc(2rem-1.5px)] overflow-hidden bg-surface noise">
-            <img
-              src={profileImg}
-              alt="Portrait of Blake"
-              width={520}
-              height={620}
-              className="block w-[280px] sm:w-[340px] md:w-[380px] h-auto object-cover"
-            />
-            <div className="pointer-events-none absolute -top-10 -right-10 size-48 rounded-full bg-primary/30 blur-3xl" />
-            <div className="pointer-events-none absolute bottom-0 inset-x-0 h-1/3 bg-gradient-to-t from-background/80 to-transparent" />
-            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl border border-border/70 bg-background/70 backdrop-blur px-4 py-3">
-              <div>
-                <div className="text-sm font-medium">
-                  Cristian Blake Laviano
-                </div>
-                <div className="text-xs text-muted-foreground">
-                  Full Stack · Remote
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs text-primary-soft">
-                <span className="size-2 rounded-full bg-primary animate-pulse" />
-                Available
-              </div>
+  return (
+    <div className="relative w-full max-w-[540px]">
+      <div className="absolute -inset-6 rounded-full bg-[var(--gradient-radial-primary)] blur-3xl animate-pulse-glow" />
+      <div className="relative flex flex-col gap-5">
+        <div className="terminal-window">
+          <div className="terminal-topbar">
+            <span className="terminal-dot bg-[#ff5f57]" />
+            <span className="terminal-dot bg-[#ffbd2e]" />
+            <span className="terminal-dot bg-[#28c840]" />
+            <span className="ml-3 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              profile
+            </span>
+          </div>
+          <div className="terminal-body">
+            <div className="text-primary-soft">$ whoami</div>
+            <div className="mt-2 text-sm font-medium text-foreground">
+              Cristian Blake Laviano
             </div>
+            <div className="mt-3 text-primary-soft">$ role</div>
+            <div className="mt-2 text-sm text-foreground">Full Stack · Remote</div>
+            <div className="mt-3 text-primary-soft">$ status</div>
+            <div className="mt-2 text-sm text-foreground">Available for selected projects</div>
+            <div className="mt-4 border-t border-border/70 pt-3 text-[11px] leading-relaxed text-muted-foreground">
+              I'm Blake — a full-stack developer with the intent to deliver quality
+              apps. I care about fast load times, calm interfaces, and code that
+              other engineers want to read on a Monday morning.
+            </div>
+          </div>
+        </div>
+
+        <div className="terminal-window">
+          <div className="terminal-topbar">
+            <span className="terminal-dot bg-[#ff5f57]" />
+            <span className="terminal-dot bg-[#ffbd2e]" />
+            <span className="terminal-dot bg-[#28c840]" />
+            <span className="ml-3 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+              portrait
+            </span>
+          </div>
+          <div className="terminal-body flex items-center justify-center py-6">
+            <pre className="ascii-art text-center text-[0.48rem] sm:text-[0.56rem]">
+              {asciiPortrait}
+            </pre>
           </div>
         </div>
       </div>

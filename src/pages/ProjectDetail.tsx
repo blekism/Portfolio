@@ -20,21 +20,20 @@ export default function ProjectDetail() {
   if (!project) return <NotFound />;
 
   return (
-    <main className="min-h-screen pb-24">
+    <main className="min-h-screen bg-background pb-24">
       <div className="mx-auto max-w-6xl px-6 pt-10">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="neo-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-4" /> Back to Home
         </Link>
       </div>
 
-      {/* Top: logo + screenshots | meta + tech + built for */}
-      <section className="mx-auto max-w-6xl px-6 mt-8 grid lg:grid-cols-2 gap-10 lg:gap-14">
+      <section className="mx-auto mt-8 grid max-w-6xl gap-10 px-6 lg:grid-cols-2 lg:gap-14">
         <Reveal>
-          <div className="relative rounded-3xl overflow-hidden border border-border bg-surface aspect-[4/3]">
-            <div className="absolute -inset-10 bg-[var(--gradient-radial-primary)] blur-3xl opacity-40" />
+          <div className="neo-panel relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+            <div className="absolute -inset-10 bg-[var(--gradient-radial-primary)] blur-3xl opacity-50" />
             <img
               src={project.logo}
               alt={`${project.title} logo`}
@@ -49,7 +48,7 @@ export default function ProjectDetail() {
               {project.screenshots.map((s, i) => (
                 <div
                   key={i}
-                  className="card-interactive aspect-[4/3] rounded-xl border border-border overflow-hidden bg-surface"
+                  className="card-interactive aspect-[4/3] overflow-hidden rounded-2xl"
                 >
                   <img
                     src={s.src}
@@ -67,7 +66,7 @@ export default function ProjectDetail() {
 
         <Reveal delay={100}>
           <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest">
-            <span className="rounded-full bg-primary/15 text-primary-soft border border-primary/30 px-3 py-1">
+            <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-primary-soft">
               {project.category}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-muted-foreground">
@@ -75,17 +74,16 @@ export default function ProjectDetail() {
               {project.year}
             </span>
           </div>
-          <h1 className="mt-6 font-display text-5xl md:text-6xl font-semibold leading-[1.05]">
+          <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.05] md:text-6xl">
             {project.title}
           </h1>
-          <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+          <p className="mt-6 text-base leading-relaxed text-muted-foreground md:text-lg">
             {project.tagline}
           </p>
 
-          {/* Tech stack */}
           <div className="mt-10">
             <h2 className="flex items-center gap-2 text-base font-semibold">
-              <Blocks className="size-5 text-primary" /> Tech Stack
+              <Blocks className="size-5 text-primary-soft" /> Tech Stack
             </h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {project.techStack.map((t) => (
@@ -99,15 +97,14 @@ export default function ProjectDetail() {
             </div>
           </div>
 
-          {/* Built for */}
           {project.builtFor && (
-            <div className="mt-10 border-t border-border/60 pt-8">
+            <div className="mt-10 border-t border-border/70 pt-8">
               <h2 className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground">
                 <Building2 className="size-4" /> Built for
               </h2>
-              <div className="mt-4 card-interactive flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4">
+              <div className="card-interactive mt-4 flex items-center justify-between gap-4 rounded-[1.5rem] p-4">
                 <div className="flex items-center gap-3">
-                  <div className="size-11 rounded-full bg-surface-elevated border border-border overflow-hidden flex items-center justify-center text-sm font-semibold text-primary-soft">
+                  <div className="flex size-11 items-center justify-center overflow-hidden rounded-full border border-border bg-surface-elevated text-sm font-semibold text-primary-soft">
                     {project.builtFor.name.charAt(0)}
                   </div>
                   <div>
@@ -121,7 +118,7 @@ export default function ProjectDetail() {
                   href={project.builtFor.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-2 text-xs font-medium hover:opacity-90 whitespace-nowrap"
+                  className="neo-button inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground"
                 >
                   Visit <ExternalLink className="size-3.5" />
                 </a>
@@ -129,13 +126,12 @@ export default function ProjectDetail() {
             </div>
           )}
 
-          {/* CTA links */}
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
+              className="neo-button inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
             >
               <ExternalLink className="size-4" /> Live site
             </a>
@@ -143,7 +139,7 @@ export default function ProjectDetail() {
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium hover:border-primary/50 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50"
             >
               <Github className="size-4" /> Repository
             </a>
@@ -257,8 +253,8 @@ export default function ProjectDetail() {
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-pink">
-      <span className="h-px w-6 bg-pink" /> {children}
+    <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-primary-soft">
+      <span className="h-px w-6 bg-primary/70" /> {children}
     </div>
   );
 }
